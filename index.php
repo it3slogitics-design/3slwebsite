@@ -107,7 +107,7 @@ i18n_begin('', ar_dict('home'));
     <div class="hero__copy">
       <!--<p class="eyebrow hero__eyebrow" data-i18n="hm.hero.eyebrow"><span class="blink"></span> Delivering on-time, every time</p>-->
       <h1 class="hero__title" id="heroTitle" data-i18n="hm.hero.title">
-        <span class="line">We move your</span>
+        <span class="line">We move your tst</span>
         <span class="line"><em>business</em></span>
          <span class="line"><em>forward</em></span>
       </h1>
