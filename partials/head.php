@@ -102,16 +102,18 @@ if (!empty($page_jsonld)) { $jsonld_graph = array_merge($jsonld_graph, $page_jso
       <img src="<?= $base ?>assets/img/3sl-logo.png" alt="3S Logistics" class="brand__logo" width="761" height="226">
     </a>
     <nav class="nav__links" id="navLinks" aria-label="Primary">
-      <a href="<?= $home ?>#about" data-i18n="nav.about">About</a>
-      <a href="<?= $home ?>#journey" data-i18n="nav.how">How it works</a>
-      <a href="<?= $home ?>#services" data-i18n="nav.services">Services</a>
-      <a href="<?= $base ?>industries/"<?= $active==='industries' ? ' class="is-active"' : '' ?> data-i18n="nav.industries">Industries</a>
-      <a href="<?= $home ?>#our-journey" data-i18n="nav.coverage">Network</a>
-      <a href="<?= $home ?>#track" data-i18n="nav.track">Track</a>
-      <a href="<?= $home ?>#contact" class="btn btn--gold btn--sm" data-i18n="nav.quote">Work with us</a>
+      <a href="#about" data-nav data-i18n="nav.about">About</a>
+      <a href="#journey" data-nav data-i18n="nav.how">How it works</a>
+     
+      <a href="#industries" data-nav data-i18n="nav.industries">Industries</a>
+       <a href="#services" data-nav data-i18n="nav.services">Services</a>
+      <!--<a href="#network" data-nav data-i18n="nav.coverage">Network</a>-->
+      <a href="#values" data-nav data-i18n="hm.nav.values">Values</a>
+      <a href="#track" data-nav data-i18n="nav.track">Track</a>
+      <a href="#contact" class="btn btn--gold btn--sm" data-i18n="nav.quote">Work with us</a>
       <div class="lang" role="group" aria-label="Language">
-        <a href="<?= lang_path($page_path, 'en') ?>" hreflang="en" lang="en"<?= is_ar() ? '' : ' aria-current="true"' ?>>EN</a>
-        <a href="<?= lang_path($page_path, 'ar') ?>" hreflang="ar" lang="ar"<?= is_ar() ? ' aria-current="true"' : '' ?>>عربي</a>
+        <a href="<?= lang_path('', 'en') ?>" hreflang="en" lang="en"<?= is_ar() ? '' : ' aria-current="true"' ?>>EN</a>
+        <a href="<?= lang_path('', 'ar') ?>" hreflang="ar" lang="ar"<?= is_ar() ? ' aria-current="true"' : '' ?>>عربي</a>
       </div>
     </nav>
     <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
