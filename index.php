@@ -74,7 +74,7 @@ i18n_begin('', ar_dict('home'));
      
       <a href="#industries" data-nav data-i18n="nav.industries">Industries</a>
        <a href="#services" data-nav data-i18n="nav.services">Services</a>
-      <!--<a href="#network" data-nav data-i18n="nav.coverage">Network</a>-->
+    
       <a href="#values" data-nav data-i18n="hm.nav.values">Values</a>
       <a href="#track" data-nav data-i18n="nav.track">Track</a>
       <a href="#contact" class="btn btn--gold btn--sm" data-i18n="nav.quote">Work with us</a>
