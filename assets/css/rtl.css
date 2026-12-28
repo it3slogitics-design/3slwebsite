@@ -1,0 +1,95 @@
+/* 3S Logistics — Arabic / RTL adjustments.
+   Loaded on every page; only takes effect when <html dir="rtl"> (Arabic).
+   The base CSS mostly uses logical properties, so this file only fixes the
+   few places that need explicit direction handling + the Arabic webfont. */
+
+/* Arabic webfont for a cleaner Arabic rendering (optional, falls back gracefully) */
+[dir="rtl"] {
+  --f-ar: "IBM Plex Sans Arabic", "Tajawal", "Cairo", "Segoe UI", Tahoma, sans-serif;
+}
+[dir="rtl"] body,
+[dir="rtl"] .h2,
+[dir="rtl"] .display,
+[dir="rtl"] .section__title,
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4,
+[dir="rtl"] .kicker, [dir="rtl"] .eyebrow, [dir="rtl"] p, [dir="rtl"] a,
+[dir="rtl"] .btn, [dir="rtl"] .nav__links a, [dir="rtl"] input, [dir="rtl"] textarea {
+  font-family: var(--f-ar);
+}
+
+/* Headings in Arabic read better without uppercasing / tight tracking */
+[dir="rtl"] .h2,
+[dir="rtl"] .display,
+[dir="rtl"] .section__title,
+[dir="rtl"] .tl-card h3,
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* Arrows / chevrons point the other way in RTL */
+[dir="rtl"] .arr,
+[dir="rtl"] .btn__arrow { display: inline-block; transform: scaleX(-1); }
+[dir="rtl"] .btn:hover .btn__arrow { transform: scaleX(-1) translateX(5px); }
+
+/* Keep phone numbers, tracking IDs, counters and Latin brand bits LTR */
+[dir="rtl"] .mono,
+[dir="rtl"] [data-count],
+[dir="rtl"] .tl-metric b,
+[dir="rtl"] .stat__num,
+[dir="rtl"] bdi,
+[dir="rtl"] a[href^="tel:"],
+[dir="rtl"] a[href^="mailto:"] { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+/* The kicker's little corner block mirrors */
+[dir="rtl"] .kicker::before { border-radius: 16px 0 0 0; }
+
+/* Nav + flows: logical props already handle most of it; make sure the mobile
+   menu + lang toggle stay sensible */
+[dir="rtl"] .lang { direction: ltr; }   /* EN | عربي order stays stable */
+
+/* The big faint background word stays visually anchored, don't let it cause scroll */
+[dir="rtl"] .bg-word { left: auto; right: 50%; transform: translateX(50%); }
+
+/* ---------- RTL: fix letter-split / animated headings ----------
+   main.js splits the hero headline (and some titles) into individual
+   character spans. In RTL those reverse and Latin text reads backwards.
+   `unicode-bidi: plaintext` makes each line auto-pick its own direction
+   from its content, so English stays LTR and Arabic flows RTL correctly. */
+[dir="rtl"] .hero__title,
+[dir="rtl"] .hero__title .line,
+[dir="rtl"] .split,
+[dir="rtl"] [id="heroTitle"] {
+  unicode-bidi: plaintext;
+}
+[dir="rtl"] .hero__title .line { text-align: start; }
+
+/* Stat numbers with trailing symbols (99%, 3K+, 220+, 7-day) must stay LTR
+   so the digit + symbol order doesn't reverse. */
+[dir="rtl"] .showcase__stats b,
+[dir="rtl"] .netstats b,
+[dir="rtl"] .minis b,
+[dir="rtl"] .stat__num,
+[dir="rtl"] .kpi__value,
+[dir="rtl"] .trackcard__stats b,
+[dir="rtl"] .card__stat b,
+[dir="rtl"] .tl-metric b,
+[dir="rtl"] .mini b {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Hero headline on Arabic pages: main.js splits it by word, so keep normal
+   right-to-left order and alignment. */
+html[lang="ar"] .hero__title,
+html[lang="ar"] .hero__title .line,
+html[lang="ar"] .split { unicode-bidi: normal; direction: rtl; text-align: right; }
+
+/* Arabic: ticks sit on the right, stat labels go under the number */
+[dir="rtl"] .trackcard__points li { padding-left: 0; padding-right: 1.5rem; }
+[dir="rtl"] .trackcard__points li::before { left: auto; right: 0; }
+[dir="rtl"] .card__list li { padding-left: 0; padding-right: 1.3rem; }
+[dir="rtl"] .card__list li::before { left: auto; right: 0; }
+[dir="rtl"] .trackcard__stats b { display: block; text-align: right; }
+[dir="rtl"] .card__num { right: auto; left: 1.4rem; }
