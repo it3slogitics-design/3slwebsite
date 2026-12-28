@@ -104,9 +104,10 @@ if (!empty($page_jsonld)) { $jsonld_graph = array_merge($jsonld_graph, $page_jso
    <nav class="nav__links" id="navLinks" aria-label="Primary">
       <a href="<?= $home ?>#about" data-i18n="nav.about">About</a>
       <a href="<?= $home ?>#journey" data-i18n="nav.how">How it works</a>
+       <a href="<?= $base ?>industries/"<?= $active==='industries' ? ' class="is-active"' : '' ?> data-i18n="nav.industries">Industries</a>
       <a href="<?= $home ?>#services" data-i18n="nav.services">Services</a>
-      <a href="<?= $base ?>industries/"<?= $active==='industries' ? ' class="is-active"' : '' ?> data-i18n="nav.industries">Industries</a>
-      <a href="<?= $home ?>#our-journey" data-i18n="nav.coverage">Network</a>
+     <a href="#values" data-nav data-i18n="hm.nav.values">Values</a>
+      <!-- <a href="<?= $home ?>#our-journey" data-i18n="nav.coverage">Network</a> -->
       <a href="<?= $home ?>#track" data-i18n="nav.track">Track</a>
       <a href="<?= $home ?>#contact" class="btn btn--gold btn--sm" data-i18n="nav.quote">Work with us</a>
       <div class="lang" role="group" aria-label="Language">
